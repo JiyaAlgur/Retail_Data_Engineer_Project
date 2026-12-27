@@ -10,7 +10,15 @@ The project integrates data from multiple sources, processes data through the Me
 
 The architecture illustrates the complete data flow, from source ingestion to data transformation and business analytics.
 
-\<p align="center"> \<img src="./architecture/retail_data_architecture.png" alt="Retail Data Engineering Architecture" width="60%" height="60%"> \</p>
+### 1. End-to-End Data Engineering Architecture
+
+<p align="center">
+  <img src="./architecture/retail_data_architecture.png"
+       alt="Retail Data Engineering Architecture"
+       width="60%"
+       height="60%">
+</p>
+
 
 ## Technologies Used
 
