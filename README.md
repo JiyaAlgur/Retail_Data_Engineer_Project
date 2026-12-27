@@ -1,159 +1,88 @@
 # Retail Data Engineering Project | Azure Databricks
 
-## 📌 Project Overview
+## Project Overview
 
-This project demonstrates an end-to-end Retail Data Engineering solution built using **Azure Databricks, PySpark, and Spark SQL**.
+An end-to-end Retail Data Engineering project built using **Azure Databricks, PySpark, and Spark SQL**.
 
-The objective is to integrate data from multiple sources, build scalable ETL pipelines, transform raw data into business-ready datasets, and enable business users to explore retail insights using Databricks AI/BI Genie.
+The project integrates data from multiple sources, processes data through the Medallion Architecture, and transforms raw data into business-ready datasets. It also includes pipeline orchestration, data governance, semantic metric views, and AI-powered analytics using Databricks Genie.
 
-The project follows the **Medallion Architecture (Bronze, Silver, and Gold)** and uses Delta Lake, Unity Catalog, Databricks Declarative Pipelines, and Databricks Jobs to build and orchestrate the complete data processing workflow.
+## Project Architecture
 
-## 🏗️ Project Architecture
+The architecture illustrates the complete data flow, from source ingestion to data transformation and business analytics.
 
-The following diagrams illustrate the overall data engineering architecture, including multi-source ingestion, Medallion Architecture, data transformation, governance, orchestration, and analytics.
+\<p align="center"> \<img src="./architecture/retail_data_architecture.png" alt="Retail Data Engineering Architecture" width="60%" height="60%"> \</p>
 
-### 1. End-to-End Data Engineering Architecture
+## Technologies Used
 
-<p align="center">
-  <img src="./architecture/retail_data_architecture.png"
-       alt="Retail Data Engineering Architecture"
-       width="60%"
-       height="60%">
-</p>
+- **Platform:** Azure Databricks
+- **Programming:** Python, PySpark, Spark SQL
+- **Storage:** Delta Lake, Azure Blob Storage
+- **Data Ingestion:** Databricks Auto Loader, Unity Catalog Volumes
+- **Pipeline Development:** Databricks Declarative Pipelines
+- **Orchestration:** Databricks Jobs
+- **Governance:** Unity Catalog
+- **Analytics:** Metric Views, Databricks AI/BI Genie
+- **Source Systems:** PostgreSQL, Salesforce
 
-## 🛠️ Technologies Used
+## Data Engineering Workflow
 
-| Technology                       | Purpose                               |
-| -------------------------------- | ------------------------------------- |
-| Azure Databricks                 | Data engineering platform             |
-| PySpark                          | Data ingestion and transformation     |
-| Spark SQL                        | Data querying and transformations     |
-| Delta Lake                       | Reliable data storage                 |
-| Databricks Auto Loader           | Incremental file ingestion            |
-| Unity Catalog                    | Data governance and access management |
-| Databricks Declarative Pipelines | Managed data transformation pipelines |
-| Databricks Jobs                  | Pipeline orchestration                |
-| Metric Views                     | Semantic layer and business metrics   |
-| Databricks AI/BI Genie           | Natural language analytics            |
-| PostgreSQL                       | Relational data source                |
-| Salesforce                       | CRM data source                       |
-| Azure Blob Storage               | File-based data source                |
+### 1. Bronze Layer – Data Ingestion
 
-## 📂 Data Sources
+Integrated data from multiple source systems:
 
-The project integrates data from three different sources:
+- **PostgreSQL:** Relational database ingestion.
+- **Salesforce:** CRM data ingestion.
+- **Azure Blob Storage:** File ingestion using Databricks Auto Loader and Unity Catalog Volumes.
 
-**1. PostgreSQL**
+Raw data is ingested and stored in Delta tables.
 
-- Relational database tables.
-- Product and inventory-related data.
-
-**2. Salesforce**
-
-- CRM data.
-- Account and opportunity information.
-
-**3. Azure Blob Storage**
-
-- File-based transaction data.
-- Ingested using Databricks Auto Loader through Unity Catalog Volumes.
-
-## 🔄 Data Engineering Workflow
-
-### 1. Data Ingestion – Bronze Layer
-
-- Integrated data from PostgreSQL, Salesforce, and Azure Blob Storage.
-- Used Databricks Auto Loader for incremental file ingestion from Blob Storage.
-- Used Unity Catalog Volumes to access source files.
-- Built ingestion pipelines to load data into Bronze tables.
-- Stored ingested data in Delta format.
-
-### 2. Data Cleaning and Transformation – Silver Layer
+### 2. Silver Layer – Data Cleaning and Transformation
 
 - Cleaned and transformed data using PySpark and Spark SQL.
-- Handled null values, duplicates, and data quality issues.
-- Applied business transformation logic.
-- Standardized datasets across different source systems.
-- Maintained clean and validated Delta tables.
+- Handled null values, duplicate records, and data quality issues.
+- Standardized data from different source systems.
+- Stored validated datasets in Delta tables.
 
-### 3. Business Transformation – Gold Layer
+### 3. Gold Layer – Business Transformation
 
-- Created business-ready datasets for analytics.
-- Implemented fact and dimension tables using Star Schema modelling.
-- Enriched sales data by combining relevant datasets.
-- Prepared analytical datasets for business reporting and insights.
+- Created business-ready datasets.
+- Built fact and dimension tables using Star Schema modelling.
+- Enriched datasets by combining relevant source data.
+- Prepared analytical tables for reporting and business insights.
 
-## ⚙️ Pipeline Development and Orchestration
+## Pipeline Development and Orchestration
 
 - Developed ETL pipelines using PySpark and Spark SQL.
-- Implemented Databricks Declarative Pipelines for managed transformations.
+- Implemented Databricks Declarative Pipelines for data transformations.
 - Created schema views to organize and expose datasets.
-- Orchestrated end-to-end pipelines using Databricks Jobs.
-- Configured task dependencies and execution workflows.
-- Monitored pipeline runs and validated successful execution.
+- Orchestrated end-to-end workflows using Databricks Jobs and task dependencies.
 
-## 🔐 Data Governance – Unity Catalog
+## Data Governance – Unity Catalog
 
-Used Unity Catalog to organize and manage the data platform.
+- Organized data using catalogs and schemas.
+- Managed tables and volumes.
+- Used centralized data governance and access management.
 
-- Managed catalogs, schemas, tables, and volumes.
-- Organized data across different layers.
-- Managed data access and governance.
-- Supported centralized data management.
+## Semantic Layer – Metric Views
 
-## 📊 Semantic Layer – Metric Views
+- Created Metric Views on Gold layer datasets.
+- Defined reusable business metrics and dataset relationships.
+- Prepared a semantic layer for analytical queries.
 
-Created Metric Views to define business metrics and relationships on top of Gold layer datasets.
+## AI-Powered Analytics – Databricks Genie
 
-- Defined reusable business metrics.
-- Established relationships between analytical datasets.
-- Organized business-level measures for reporting.
-- Provided a semantic foundation for Databricks Genie.
+- Created a Databricks AI/BI Genie agent for the retail project.
+- Connected business datasets and semantic metric views.
+- Enabled business users to explore retail data using natural language queries.
 
-## 🤖 AI-Powered Analytics – Databricks Genie
+## Project Outcome
 
-Created a Databricks AI/BI Genie agent specifically for the retail project.
+Developed an end-to-end retail data platform that integrates multiple source systems, processes data through Bronze, Silver, and Gold layers, and provides business-ready datasets for analytics through Databricks Genie.
 
-- Configured Genie to understand retail business datasets.
-- Connected the semantic layer and Gold layer data.
-- Enabled natural language interaction with retail data.
-- Allowed business users to ask questions without writing SQL queries.
-- Made analytical insights more accessible to business teams.
+## Acknowledgement
 
-## 🥉 Medallion Architecture
-
-| Layer  | Description                                             |
-| ------ | ------------------------------------------------------- |
-| Bronze | Raw data ingested from multiple source systems.         |
-| Silver | Cleaned, validated, and transformed data.               |
-| Gold   | Business-ready datasets with fact and dimension tables. |
-
-## 🎯 Key Learning Outcomes
-
-- Building end-to-end data engineering pipelines.
-- Integrating data from multiple source systems.
-- Implementing incremental ingestion using Auto Loader.
-- Working with PySpark and Spark SQL.
-- Implementing Medallion Architecture using Delta Lake.
-- Developing declarative data pipelines.
-- Applying Star Schema dimensional modelling.
-- Managing data using Unity Catalog.
-- Orchestrating workflows using Databricks Jobs.
-- Creating semantic Metric Views.
-- Building AI-powered analytics using Databricks Genie.
-
-## 🚀 Project Outcome
-
-Successfully developed an end-to-end retail data engineering platform that integrates multiple data sources, processes data through Bronze, Silver, and Gold layers, and delivers business-ready datasets for analytics.
-
-The project combines modern data engineering practices with AI-powered analytics to make retail data more accessible and useful for business decision-making.
-
-## 🙏 Acknowledgement
-
-I referred to the **DataBeli YouTube channel** for learning and guidance throughout the development of this project.
-
-The project was implemented hands-on to gain practical experience with Azure Databricks, PySpark, Spark SQL, and modern end-to-end data engineering concepts.
+Referred to the **DataBeli YouTube channel** for learning and guidance during project development. The project was implemented hands-on to gain practical experience with Azure Databricks and modern data engineering concepts.
 
 ---
 
-**Built with Azure Databricks | PySpark | Spark SQL | Delta Lake | Unity Catalog**
+**Core Technologies:** Azure Databricks | Python | PySpark | Spark SQL | Delta Lake | Unity Catalog | PostgreSQL | Salesforce
