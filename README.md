@@ -14,7 +14,11 @@ The following diagrams illustrate the overall data engineering architecture, inc
 
 ### 1. End-to-End Data Engineering Architecture
 
-\<p align="center">   \<img src="architecture/retail_data_architecture.png" alt="Retail Data Engineering Architecture" width="100%"> \</p>
+<p align="center">
+  <img src="./architecture/retail_data_architecture.png"
+       alt="Retail Data Engineering Architecture"
+       width="100%">
+</p>
 
 ## 🛠️ Technologies Used
 
