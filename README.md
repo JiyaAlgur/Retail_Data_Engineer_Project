@@ -22,7 +22,7 @@ The architecture illustrates the complete data flow, from source ingestion to da
 ### 2. End-to-End Workflow Execution
 
 <p align="center">
-  <img src="./architecture/retail_job_Workflow.gif"
+  <img src="./architecture/retail_job_workflow.gif"
        alt="Retail Data Engineering Job Workflow"
        width="80%">
 </p>
